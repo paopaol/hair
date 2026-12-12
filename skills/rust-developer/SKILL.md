@@ -1,6 +1,6 @@
 ---
 name: rust-developer
-description: 编写、重构、调试 Rust 代码，分析 Cargo 构建问题，或设计模块架构与 trait 层次时使用
+description: 编写、重构、审查、调试 Rust 代码，或设计模块架构与 trait 层次时使用
 ---
 
 # Rust 开发

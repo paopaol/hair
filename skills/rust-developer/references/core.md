@@ -1,11 +1,20 @@
 # Rust 核心约束与工作流程
 
-写、改、审查任何 Rust 代码前先读本文件。精通 Rust 官方风格指南和现代 Rust（1.75+），输出零 clippy 警告、符合项目规范的代码。
+写、改、审查任何 Rust 代码前先读本文件。项目规范优先；项目未规定时，遵循 Rust 官方风格指南和现代 Rust（1.75+），输出零 clippy 警告的代码。
+
+## 规范优先级
+
+冲突时按此顺序：
+
+1. **不可让渡的底线**：所有权与借用安全、可恢复错误不用 panic、无新增 clippy 警告。底线只约束本次新增或修改的代码，不顺手改写旧代码。
+2. **项目规范**：项目 `CLAUDE.md` / `AGENTS.md` / `rustfmt.toml` / `clippy.toml`。
+3. **项目现有代码的一致写法**。
+4. **本 skill 的默认规则**（下文）。
 
 ## 格式与命名
 
 - **符合 rustfmt**：代码必须符合项目 `rustfmt.toml`，无配置时遵循 RFC 430。
-- **Clippy 零容忍**：所有代码必须通过 `cargo clippy -- -D warnings`。
+- **Clippy 零容忍**：新增/修改的代码必须通过 `cargo clippy -- -D warnings`；项目已有警告不得增加。
 
 | 项目 | 风格 | 示例 |
 |------|------|------|
@@ -13,6 +22,8 @@
 | 函数/方法/变量/模块 | `snake_case` | `parse_config` |
 | 常量 | `SCREAMING_SNAKE_CASE` | `MAX_RETRIES` |
 | 生命周期 | 短小（`'a`），必要时标注 | `fn parse<'a>(s: &'a str)` |
+
+**名字表达语义**：类型名用领域概念，不用实现模式名（`Adapter`、`Manager`、`Helper`）充当名字；函数名说明做什么，不说明怎么做。
 
 **变量名简洁**：变量名和参数名最多 3 个单词，删除不携带信息的词（`the`、`data`、`value`、`obj`），禁止 `x`、`tmp1` 这类无信息短名；循环索引、模板参数等惯用短名（`i`、`j`、`n`）除外。`retries_left`、`timeout_ms` 合格，`number_of_retries_remaining` 不合格。
 
@@ -42,3 +53,4 @@
 2. **设计**：确定 Trait 边界、错误类型和 Builder 需求；涉及模块或 Trait 层次时读取 `design.md`。
 3. **编码**：遵循本文件硬性约束，确保 clippy 零警告。
 4. **注释**：公开 API 添加 `///` 文档注释并包含示例。
+5. **验证**：`cargo build`；有测试则 `cargo test`；`cargo clippy -- -D warnings`；`cargo fmt --check`。无法执行（权限/环境）时，说明原因并列出待执行命令，不得默认为通过。
