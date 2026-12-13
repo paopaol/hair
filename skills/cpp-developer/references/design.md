@@ -23,10 +23,10 @@
 ```cpp
 class MyClass {
  public:
-  explicit MyClass(Config config);
+  explicit MyClass(Config cfg);
 
  private:
-  Config config_;
+  Config cfg_;
 };
 ```
 

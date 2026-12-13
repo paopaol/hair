@@ -15,12 +15,20 @@
 | 类/结构体/枚举/类型别名 | `PascalCase` | `HttpRequest` |
 | 类成员函数（含 `static`） | `PascalCase` | `SetValue` |
 | 自由函数/模板函数 | `snake_case` | `parse_config` |
-| 局部变量/参数 | `snake_case` | `buffer_size` |
-| 成员变量 | `snake_case_` | `impl_` |
+| 局部变量/参数 | 短 `snake_case` | `v`、`el`、`para`、`fver` |
+| 成员变量 | 短 `snake_case_` | `ver_`、`buf_`、`cfg_` |
 | 常量/枚举值 | `kPascalCase` | `kMaxRetries` |
 | 宏 | `SCREAMING_SNAKE_CASE` | `MAX_BUFFER_SIZE` |
 
-名字用领域概念，不用 `Adapter`/`Manager`/`Helper` 这类模式名；函数名说做什么。变量名最多 2 个单词，删掉 `the`/`data`/`value`/`obj` 这类填充词，禁止 `x`/`tmp1`（`i`/`j`/`k`/`n` 等惯用短名除外）。
+名字用领域概念，不用 `Adapter`/`Manager`/`Helper` 这类模式名；函数名说做什么。函数名、类名、类型名不缩写，保持完整语义；变量名（局部变量、参数、成员变量）在语义不丢失的前提下尽量短。
+
+### 变量名缩写
+
+多词名逐词取前缀拼接：`full_version` → `fver`、`error_message` → `err_msg`。单音节词取首字母（`full` → `f`），长词取 3~4 个字母（`version` → `ver`、`parameter` → `para`）。常用缩写：`para`(parameter) `arg`(argument) `v`(value) `el`(element) `it`(iterator) `i`/`idx`(index) `cnt`(count) `sz`(size) `ver`(version) `len`(length) `buf`(buffer) `ptr`(pointer) `str`(string) `ch`(character) `msg`(message) `req`(request) `resp`(response) `res`(result) `err`(error) `ctx`(context) `cfg`(config) `tmp`(temporary) `prev`(previous) `cur`(current) `src`(source) `dst`(destination) `num`(number) `pos`(position)。
+
+- 缩写要一眼可认：`para` 优于 `p`，`fver` 优于 `fv`。
+- 列表中的单字母可直接用；列表外的词不要临时缩成单字母，除非作用域只有几行。
+- 同一作用域不撞名，同一文件一词一缩写；`x`、`tmp1` 仍禁止。
 
 ## 格式与复杂度
 
