@@ -6,7 +6,7 @@
 
 1. 读过项目规范吗（`CLAUDE.md` / `AGENTS.md` / `.clang-format` / `.clang-tidy`）？
 2. C++ 标准与构建命令是什么？
-3. 改的是已有代码吗？→ 先走 architecture-sense。
+3. 改的是已有代码吗？→ 先走 cpp-oop-architect。
 
 优先级：项目规范 > 项目现有代码 > 本文件。所有权、RAII、错误码、无新增警告只约束本次改动，不顺手改写旧代码。
 
