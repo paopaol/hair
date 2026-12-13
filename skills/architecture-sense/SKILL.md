@@ -5,7 +5,7 @@ description: 在已有代码上添加功能、修复缺陷或做局部修改前�
 
 # 架构感知
 
-改已有代码前，先判断“这个变化该落在哪里、现有结构是否容得下”，再决定怎么改；未完成 [references/core.md](references/core.md) 的定位与诊断，不得修改代码。
+改已有代码前，按 [references/core.md](references/core.md) 的问题逐条回答；答不上就继续查代码，答完之前不改代码。
 
 | 任务 | 读取 |
 |------|------|
