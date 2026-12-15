@@ -1,14 +1,14 @@
 # C++ 核心检查
 
-写、改、审查 C++ 代码前逐条回答。项目规范优先；项目沉默时按本文件与 Google C++ Style Guide，输出零警告的现代 C++（默认 C++17）。
+写、改、审查 C++ 代码前逐条回答。项目规范优先；项目沉默时按本文件与 Google C++ Style Guide；设计与重构另按 cpp-oop-architect。输出零警告的现代 C++（默认 C++17）。
 
 ## 动手前
 
 1. 读过项目规范吗（`CLAUDE.md` / `AGENTS.md` / `.clang-format` / `.clang-tidy`）？
 2. C++ 标准与构建命令是什么？
-3. 改的是已有代码吗？→ 先走 cpp-oop-architect。
+3. 写新功能、改已有代码或涉及设计？→ 先走 cpp-oop-architect。
 
-优先级：项目规范 > 项目现有代码 > 本文件。所有权、RAII、错误码、无新增警告只约束本次改动，不顺手改写旧代码。
+优先级：项目规范 > 本文件。项目现有代码主要提供风格与命名参考。所有权、RAII、错误码、无新增警告只约束本次改动（含按 cpp-oop-architect 重构的部分）。
 
 ## 命名
 
@@ -33,9 +33,8 @@
 ## 格式与复杂度
 
 1. 有 `.clang-format`？→ 按它；否则 Google 风格。头文件用 `#pragma once`。
-2. 函数超过 25 行？→ 检查职责、抽象层次和嵌套；超过 40 行 → 拆分或说明理由。
+2. 函数长度按 cpp-oop-architect：单个函数原则上不超过 30 行；超过时拆分。计数口径：只数函数体内非空、非注释行，不含签名和收尾花括号。
 3. 嵌套超过 3 层？→ 优先卫语句。
-4. 计数口径：只数函数体内非空、非注释行，不含签名和收尾花括号；`switch` 多 case 可放宽。
 
 ## 语言底线
 
@@ -49,6 +48,7 @@
 通用错误用 `std::errc`（`generic_category`），OS 错误用 `std::system_category()`；领域错误定义自己的 enum + `error_category`。
 
 ```cpp
+// 纯数据、无逻辑的 struct 可以用自由函数装载；有状态类型应封装为类。
 [[nodiscard]] std::error_code load_config(std::string_view path, Config* out);
 
 class MyClass {

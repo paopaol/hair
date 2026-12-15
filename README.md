@@ -6,7 +6,7 @@
 
 | Skill | 用途 |
 | --- | --- |
-| `cpp-oop-architect` | 强制使用面向对象与现代 C++ 惯用法做设计与编码，消除过程式流水账代码 |
+| `cpp-oop-architect` | 用 OOP 与现代 C++ 惯用法设计与编码：有状态数据封装为类，纯数据 struct 可用自由函数，消除过程式流水账 |
 | `cpp-developer` | 编写、重构、审查、调试 C++ 代码；处理 Qt 特有生命周期与信号槽问题 |
 | `rust-developer` | 编写、重构、审查、调试 Rust 代码；设计模块架构与 trait 层次 |
 
