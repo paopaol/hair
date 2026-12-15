@@ -14,6 +14,7 @@
 1. 新代码用 `&Class::signal` 了吗？lambda 连接带 context 对象了吗？
 2. 跨线程用默认 `AutoConnection` 即可；只有同线程也要求异步时才显式 `Qt::QueuedConnection`。
 3. 队列连接的自定义参数按项目 Qt 版本注册了吗？
+4. 需要解耦调用方与被调用方时可用信号槽（对应 cpp-oop-architect 的依赖倒置）；通知/事件型解耦不必强行抽纯虚接口。
 
 ## 其它
 
